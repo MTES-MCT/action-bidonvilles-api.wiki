@@ -3,7 +3,7 @@
 Vous devez disposer sur votre machine de Docker et DockerCompose
 
 ### 2. Schéma général
-_à venir_
+![Schéma général](https://raw.githubusercontent.com/MTES-MCT/action-bidonvilles-api/dette_technique/assets/doc/schema.png)
 
 ### 3. Instructions
 - Cloner le dépôt : `git clone git@github.com:MTES-MCT/action-bidonvilles-api.git`
