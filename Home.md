@@ -1,6 +1,6 @@
 ## I. Installation locale
 ### 1. Pré-requis
-Vous devez disposer sur votre machine de Docker et DockerCompose
+Vous devez disposer sur votre machine de [Docker](https://www.docker.com/get-started) et [Docker Compose](https://docs.docker.com/compose/install/)
 
 ### 2. Schéma général
 ![Schéma général](https://raw.githubusercontent.com/MTES-MCT/action-bidonvilles-api/dette_technique/assets/doc/schema.png)
