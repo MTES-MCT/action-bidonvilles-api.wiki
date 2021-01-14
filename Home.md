@@ -1,2 +1,9 @@
-## I. Setup de l'environnement de dév
-Pour démarrer, consultez [t](Setup de l'environnement de dév)
+## I. Pour démarrer
+- [[Installer l'environnement de dév|Setup de l'environnement de dev]]
+
+## II. Requêtes SQL
+- [[% de complétion des sites|[SQL] % de complétion des sites]]
+- [[Nombre de sites complétés|[SQL] Nombre de sites complétés]]
+- [[Nombre de sites fermés|[SQL] Nombre de sites fermés]]
+- [[Nombre de sites résorbés|[SQL] Nombre de sites résorbés]]
+- [[Supprimer un dispositif|[SQL] Supprimer un dispositif]]
