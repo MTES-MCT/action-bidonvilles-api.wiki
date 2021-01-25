@@ -7,3 +7,4 @@
 - [[Nombre de sites fermés|[SQL] Nombre de sites fermés]]
 - [[Nombre de sites résorbés|[SQL] Nombre de sites résorbés]]
 - [[Supprimer un dispositif|[SQL] Supprimer un dispositif]]
+- [[Export des utilisateurs actifs|[SQL] Export des utilisateurs actifs]]
