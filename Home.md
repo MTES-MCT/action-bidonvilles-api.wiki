@@ -45,9 +45,13 @@ git push origin X.Y.Z
 ```
 
 ### 4. Mettre à jour la production
-- on commence par récupérer le tag de release
+- on se connecte en tant qu'admin
 ```
-cd action-bidonvilles-api
+su admin
+```
+- on se déplace dans le bon dossier et on récupère le tag de release
+```
+cd /home/anis/action-bidonvilles-api
 git fetch --all
 git checkout x.y.z
 ```
