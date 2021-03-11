@@ -45,44 +45,43 @@ git push origin X.Y.Z
 ```
 
 ### 4. Mettre à jour la production
-- on se connecte en tant qu'admin
+- on se connecte en ssh à la machine de production avec son compte personnel, puis on se connecte en `rbadmin` :
 ```
-su admin
+su rbadmin
 ```
 - on se déplace dans le bon dossier et on récupère le tag de release
 ```
-cd /home/anis/action-bidonvilles-api
+cd /home/rbadmin/resorption-bidonvilles/api
 git fetch --all
 git checkout x.y.z
 ```
-- puis on met à jour les dépendances
+- depuis la racine (`/home/rbadmin/resorption-bidonvilles`), on met à jour les dépendances 
 ```
-yarn install
+docker-compose exec rb_api yarn install
 ```
-- on met à jour la base de données, si besoin
+- depuis la racine, on met à jour la base de données, si besoin
 ```
-yarn sequelize db:migrate
-yarn sequelize db:seed --seed ./db/seeders/XXXXXX-mon-seeder.js
+docker-compose exec rb_api yarn sequelize db:migrate
+docker-compose exec rb_api yarn sequelize db:seed --seed ./db/seeders/XXXXXX-mon-seeder.js
 ```
 - on met à jour la config, si besoin
 ```
-nano server/config.js
+nano api/server/config.js
 ```
-- enfin, on redémarre le processus pour appliquer la mise à jour
+- enfin, on redémarre le container pour appliquer la mise à jour
 ```
-yarn forever list # on liste les processus forever pour récupérer l'id XXXXX du processus à redémarrer
-yarn forever restart XXXXX # on redémarre
+docker-compose restart rb_api
 ```
 
 On vérifie en production que tout est ok, s'il y a un problème il faut :
 - annuler les changements de config, s'il y en a
 - annuler les seeds, s'il y en a
 ```
-yarn sequelize db:seed:undo --seed ./db/seeders/XXXXXX-mon-seeder.js
+docker-compose exec rb_api yarn sequelize db:seed:undo --seed ./db/seeders/XXXXXX-mon-seeder.js
 ```
 - annuler les migrations, s'il y en a
 ```
-yarn sequelize db:migrate:undo
+docker-compose exec rb_api yarn sequelize db:migrate:undo
 ```
 - checkout le tag de la release précédente
 ```
@@ -90,11 +89,11 @@ git checkout A.B.C
 ```
 - remettre à jour les dépendances
 ```
-yarn install
+docker-compose exec rb_api yarn install
 ```
 - redémarrer le processus
 ```
-yarn forever restart XXXXX
+docker-compose restart rb_api
 ```
 
 ### 5. L'administratif
