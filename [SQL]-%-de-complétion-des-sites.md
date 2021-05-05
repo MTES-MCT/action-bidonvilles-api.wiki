@@ -26,7 +26,7 @@ FROM
         +
         (CASE WHEN s.access_to_sanitary IS NOT NULL THEN 1 ELSE 0 END)
         +
-        (CASE WHEN s.trash_evacuation IS NOT NULL THEN 1 ELSE 0 END))::FLOAT / 11.0 AS pourcentage_completion
+        (CASE WHEN s.trash_evacuation IS NOT NULL THEN 1 ELSE 0 END))::FLOAT / 12.0 AS pourcentage_completion
     FROM
         shantytowns s
     LEFT JOIN
