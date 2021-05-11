@@ -5,7 +5,7 @@ WHERE shantytown_actors.created_at >= '2021-04-25'
 AND shantytown_actors.created_at <= '2021-05-02'
 ```
 
-**Avec les déparetements:**
+**Avec les départements:**
 ```
 SELECT
 	fk_shantytown, 
