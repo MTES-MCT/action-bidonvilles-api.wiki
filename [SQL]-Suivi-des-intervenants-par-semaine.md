@@ -28,9 +28,8 @@ LEFT JOIN
 LEFT JOIN 
 	cities ON shantytowns.fk_city = cities.code 
 LEFT JOIN
-	departements ON cities.fk_departement = departements.code 
-WHERE 
-	shantytown_actors.created_at >= '2021-04-29' 
-AND 
-	shantytown_actors.created_at <= '2021-05-09' ;
+	departements ON cities.fk_departement = departements.code
+WHERE
+    shantytown_actors.created_at < '2021-05-17'
+ORDER BY shantytown_actors.created_at DESC;
 ```
