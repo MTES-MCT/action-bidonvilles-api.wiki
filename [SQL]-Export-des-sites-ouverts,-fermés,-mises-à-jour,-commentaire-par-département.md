@@ -1,3 +1,5 @@
+## Export des sites ouverts, fermés, mises à jour, commentaire par département 
+
 ```sql
 SELECT
 	COUNT(closedShantytowns) as nbClosed,
@@ -53,3 +55,12 @@ FROM
 GROUP BY fk_departement
 ORDER BY fk_departement ASC
 ```
+
+## Export des utilisateurs
+```sql
+SELECT email, organizations.fk_departement
+FROM USERS
+LEFT JOIN organizations on users.fk_organization=organizations.organization_id
+WHERE fk_status='active' AND organizations.fk_departement IS NOT NULL
+```
+ORDER BY fk_departement, email
