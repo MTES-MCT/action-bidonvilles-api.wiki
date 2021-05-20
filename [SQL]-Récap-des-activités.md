@@ -1,15 +1,17 @@
 ## Export des sites ouverts, fermés, mises à jour, commentaire par département 
 
 ```sql
+
+
 SELECT
-	COUNT(closedShantytowns) as nbClosed,
-	COUNT(newShantytowns) as nbNew,
-	COUNT(shantytownsWithComments) as nbComments,
-	COUNT(shantytownHistories) as nbUpdates,
-	array_to_string(array_agg(DISTINCT closedShantytowns), ',') closedShantytowns,
-	array_to_string(array_agg(DISTINCT newShantytowns), ',') newShantytowns,
-	array_to_string(array_agg(DISTINCT shantytownsWithComments), ',') shantytownsWithComments,
-	array_to_string(array_agg(DISTINCT shantytownHistories), ',') shantytownsUpdates,
+	COUNT(closedShantytowns) as nb_closed,
+	COUNT(newShantytowns) as nb_new,
+	COUNT(shantytownsWithComments) as nb_comments,
+	COUNT(shantytownHistories) as nb_updates,
+	array_to_string(array_agg(DISTINCT closedShantytowns), ',') closed_shantytown_ids,
+	array_to_string(array_agg(DISTINCT newShantytowns), ',') new_shantytown_ids,
+	array_to_string(array_agg(DISTINCT shantytownsWithComments), ',') comments_shantytown_ids,
+	array_to_string(array_agg(DISTINCT shantytownHistories), ',') updates_shantytown_ids,
 	fk_departement
 FROM
 (
@@ -18,7 +20,8 @@ FROM
 	CAST(NULL AS bigint) as closedShantytowns, shantytown_id as newShantytowns, CAST(NULL AS bigint) as shantytownsWithComments,  CAST(NULL AS bigint) shantytownHistories, null as comment, fk_departement
 	FROM shantytowns
 	LEFT JOIN cities AS city ON shantytowns.fk_city = city.code
-	WHERE shantytowns.created_at > '2021-01-01'
+	WHERE shantytowns.created_at >= '2021-04-01'
+	AND shantytowns.created_at <= '2021-05-01'
 
 	UNION
 
@@ -27,7 +30,8 @@ FROM
 	shantytown_id as closedShantytowns, CAST(NULL AS bigint) as newShantytowns, CAST(NULL AS bigint) as shantytownsWithComments,  CAST(NULL AS bigint) shantytownHistories, null as comment, fk_departement
 	FROM shantytowns
 	LEFT JOIN cities AS city ON shantytowns.fk_city = city.code
-	WHERE shantytowns.closed_at > '2021-01-01'
+	WHERE shantytowns.closed_at >= '2021-04-01' 
+	AND shantytowns.closed_at <= '2021-05-01'
 
 	UNION
 
@@ -37,7 +41,8 @@ FROM
     FROM shantytown_comments
     LEFT JOIN shantytowns on shantytown_comments.fk_shantytown = shantytowns.shantytown_id
     LEFT JOIN cities AS city ON shantytowns.fk_city = city.code
-    WHERE shantytown_comments.created_at > '2021-01-01'
+    WHERE shantytown_comments.created_at >= '2021-04-01'
+    AND shantytown_comments.created_at < '2021-05-01'
     AND (shantytown_comments.private is false
     OR shantytown_comments.shantytown_comment_id in (SELECT fk_comment from shantytown_covid_comments))
 
@@ -48,7 +53,8 @@ FROM
     CAST(NULL AS bigint) as closedShantytowns, CAST(NULL AS bigint) as newShantytowns, CAST(NULL AS bigint) shantytownsWithComments, shantytown_id as shantytownHistories, null as comment, fk_departement
     FROM "ShantytownHistories"
     LEFT JOIN cities AS city ON "ShantytownHistories".fk_city = city.code
-    WHERE "ShantytownHistories".updated_at > '2021-01-01' 
+    WHERE "ShantytownHistories".updated_at >= '2021-04-01'
+	AND "ShantytownHistories".updated_at < '2021-05-01'
 	AND "ShantytownHistories".updated_at != "ShantytownHistories".created_at  
 	AND "ShantytownHistories".closed_at is NULL
 ) t
