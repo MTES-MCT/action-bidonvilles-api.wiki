@@ -62,5 +62,5 @@ SELECT email, organizations.fk_departement
 FROM USERS
 LEFT JOIN organizations on users.fk_organization=organizations.organization_id
 WHERE fk_status='active' AND organizations.fk_departement IS NOT NULL
-```
 ORDER BY fk_departement, email
+```
