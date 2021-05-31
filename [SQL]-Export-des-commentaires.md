@@ -1,19 +1,15 @@
-```
-SELECT sc.*, us.first_name, us.last_name, og."name"
-FROM shantytown_comments AS sc
-left join users AS us on sc.created_by = us.user_id
-left join organizations AS og on us.fk_organization = og.organization_id
-```
-
-**Avec les départements:**
-```
+```sql
 SELECT 
-    sc."fk_shantytown" as "bidonville", 
-    sc.description as "description", 
-    us.first_name as "prenom", 
-    us.last_name as "nom", 
-    og."name" as "organisation", 
-    dept."name" as "departement"
+    sc."shantytown_comment_id" as "ID du commentaire",  
+    sc."fk_shantytown" as "ID du site", 
+	sc."created_at" as "Publié le", 
+    sc.description as "Description", 
+	us.user_id as "ID de l'auteur", 
+	sc.private as "Commentaire privé ?", 
+    us.first_name as "Prénom", 
+    us.last_name as "Nom de famille", 
+    og."name" as "Structure", 
+    dept."name" as "Département"
 FROM 
     shantytown_comments AS sc
 left join 
