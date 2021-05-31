@@ -2,10 +2,10 @@
 SELECT 
     sc."shantytown_comment_id" as "ID du commentaire",  
     sc."fk_shantytown" as "ID du site", 
-	sc."created_at" as "Publié le", 
+    sc."created_at" as "Publié le", 
     sc.description as "Description", 
-	us.user_id as "ID de l'auteur", 
-	sc.private as "Commentaire privé ?", 
+    us.user_id as "ID de l'auteur", 
+    sc.private as "Commentaire privé ?", 
     us.first_name as "Prénom", 
     us.last_name as "Nom de famille", 
     og."name" as "Structure", 
