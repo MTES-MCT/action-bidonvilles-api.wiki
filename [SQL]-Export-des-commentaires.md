@@ -21,5 +21,5 @@ LEFT JOIN
 LEFT JOIN
     cities AS ct on st.fk_city = ct.code 
 LEFT JOIN 
-    departements as dept on ct.fk_departement = dept.code ;
+    departements as dept on ct.fk_departement = dept.code;
 ```
