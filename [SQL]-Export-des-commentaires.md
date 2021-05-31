@@ -12,14 +12,14 @@ SELECT
     dept."name" as "Département"
 FROM 
     shantytown_comments AS sc
-left join 
+LEFT JOIN 
     users AS us on sc.created_by = us.user_id
-left join 
+LEFT JOIN
     organizations AS og on us.fk_organization = og.organization_id
-left join 
+LEFT JOIN 
     shantytowns as st on sc.fk_shantytown = st.shantytown_id
-left join 
+LEFT JOIN
     cities AS ct on st.fk_city = ct.code 
-left join 
+LEFT JOIN 
     departements as dept on ct.fk_departement = dept.code ;
 ```
