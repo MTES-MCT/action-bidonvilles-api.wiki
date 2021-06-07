@@ -2,7 +2,7 @@
 SELECT 
     sc.shantytown_comment_id as "ID du commentaire",  
     sc.fk_shantytown as "ID du site", 
-    sc.created_at as "Publié le", 
+    DATE(sc.created_at) as "Publié le", 
     sc.description as "Description", 
     us.user_id as "ID de l'auteur", 
     sc.private as "Commentaire privé ?", 
